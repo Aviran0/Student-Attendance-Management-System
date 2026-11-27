@@ -1,0 +1,39 @@
+
+<div class="dashboard-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Student Attendance Management Overview</p>
+    </div>
+  </div>
+
+  @if (report) {
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <h3>Total Students</h3>
+        <h2>{{ report.totalStudents }}</h2>
+      </div>
+
+      <div class="stat-card">
+        <h3>Today's Present</h3>
+        <h2>{{ report.present }}</h2>
+      </div>
+
+      <div class="stat-card">
+        <h3>Today's Absent</h3>
+        <h2>{{ report.absent }}</h2>
+      </div>
+
+      <div class="stat-card">
+        <h3>Attendance Percentage</h3>
+        <h2>{{ report.attendancePercentage | number:'1.1-2' }}%</h2>
+      </div>
+
+    </div>
+  } @else {
+    <p>Loading dashboard data...</p>
+  }
+
+</div>

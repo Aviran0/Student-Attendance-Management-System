@@ -1,0 +1,31 @@
+
+<div class="app-container">
+
+  <aside class="sidebar">
+    <h2>🎓 AttendEase</h2>
+    <p class="menu-title">MAIN MENU</p>
+
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+      📊 Dashboard
+    </a>
+
+    <a routerLink="/students" routerLinkActive="active">
+      👨‍🎓 Students
+    </a>
+
+    <a routerLink="/attendance" routerLinkActive="active">
+  📅 Attendance
+</a>
+    <a routerLink="/reports" routerLinkActive="active">
+  📈 Reports
+</a>
+    <a>⚙️ Settings</a>
+
+    <div class="sidebar-footer">Student Attendance System</div>
+  </aside>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

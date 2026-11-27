@@ -1,0 +1,54 @@
+
+<div class="reports-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Attendance Reports</h1>
+      <p>View student attendance summary</p>
+    </div>
+  </div>
+
+  <div class="report-card">
+
+    <div class="date-section">
+      <label>Select Date:</label>
+
+      <input
+        type="date"
+        [(ngModel)]="selectedDate">
+
+      <button (click)="loadReport()" [disabled]="loading">
+        {{ loading ? 'Loading...' : 'Generate Report' }}
+      </button>
+    </div>
+
+    @if (report) {
+      <div class="report-grid">
+
+        <div class="report-box total">
+          <h3>Total Students</h3>
+          <h2>{{ report.totalStudents }}</h2>
+        </div>
+
+        <div class="report-box present">
+          <h3>Total Present</h3>
+          <h2>{{ report.present }}</h2>
+        </div>
+
+        <div class="report-box absent">
+          <h3>Total Absent</h3>
+          <h2>{{ report.absent }}</h2>
+        </div>
+
+        <div class="report-box percentage">
+          <h3>Attendance Percentage</h3>
+          <h2>{{ report.attendancePercentage | number:'1.1-2' }}%</h2>
+        </div>
+
+      </div>
+    } @else if (!loading) {
+      <p>No report data available.</p>
+    }
+
+  </div>
+</div>

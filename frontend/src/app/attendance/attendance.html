@@ -1,0 +1,62 @@
+
+<div class="attendance-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Attendance Management</h1>
+      <p>Mark and manage student attendance</p>
+    </div>
+  </div>
+
+  <div class="attendance-card">
+
+    <div class="date-section">
+      <label>Select Date:</label>
+      <input type="date" [(ngModel)]="selectedDate">
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Roll Number</th>
+            <th>Student Name</th>
+            <th>Course</th>
+            <th>Attendance Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (student of students; track student.id) {
+            <tr>
+              <td>{{ student.rollNumber }}</td>
+              <td>{{ student.name }}</td>
+              <td>{{ student.course }}</td>
+              <td>
+                <select
+                  [ngModel]="attendanceStatus[student.id!]"
+                  (ngModelChange)="markAttendance(student.id!, $event)"
+                  [name]="'status-' + student.id">
+                  <option [ngValue]="undefined">Select Status</option>
+                  <option value="Present">Present</option>
+                  <option value="Absent">Absent</option>
+                </select>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4">No students found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="attendance-actions">
+      <button class="save-btn" (click)="saveAttendance()">
+        Save Attendance
+      </button>
+    </div>
+
+  </div>
+</div>

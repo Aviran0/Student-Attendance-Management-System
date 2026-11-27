@@ -1,0 +1,110 @@
+
+.reports-page {
+  padding: 25px;
+}
+
+.page-header {
+  margin-bottom: 25px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #64748b;
+}
+
+.report-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.date-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.date-section label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.date-section input {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.date-section button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.date-section button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.report-box {
+  padding: 25px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border-left: 5px solid #64748b;
+}
+
+.report-box h3 {
+  font-size: 15px;
+  color: #475569;
+  margin-bottom: 15px;
+}
+
+.report-box h2 {
+  font-size: 30px;
+  color: #1e293b;
+}
+
+.report-box.present {
+  border-left-color: #16a34a;
+}
+
+.report-box.absent {
+  border-left-color: #dc2626;
+}
+
+.report-box.percentage {
+  border-left-color: #2563eb;
+}
+
+@media (max-width: 900px) {
+  .report-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .reports-page {
+    padding: 12px;
+  }
+
+  .report-grid {
+    grid-template-columns: 1fr;
+  }
+}
