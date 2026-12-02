@@ -1,4 +1,3 @@
-
 package com.attendance.backend.repository;
 
 import com.attendance.backend.Attendance;
@@ -11,6 +10,11 @@ import java.util.List;
 public interface AttendanceRepository extends JpaRepository<Attendance, Long> {
 
     List<Attendance> findByAttendanceDate(LocalDate attendanceDate);
+
+    List<Attendance> findByAttendanceDateBetween(
+        LocalDate startDate,
+        LocalDate endDate
+    );
 
     @Query("SELECT COUNT(a) FROM Attendance a WHERE a.attendanceDate = :date AND a.status = :status")
     long countByDateAndStatus(

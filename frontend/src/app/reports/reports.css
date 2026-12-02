@@ -1,4 +1,3 @@
-
 .reports-page {
   padding: 25px;
 }
@@ -22,6 +21,18 @@
   padding: 25px;
   border-radius: 12px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  margin-bottom: 25px;
+}
+
+.report-card h2 {
+  color: #1e293b;
+  margin-bottom: 18px;
+  font-size: 21px;
+}
+
+.report-card > p {
+  color: #64748b;
+  margin-bottom: 20px;
 }
 
 .date-section {
@@ -52,15 +63,22 @@
   cursor: pointer;
 }
 
+.date-section button:hover {
+  background: #1d4ed8;
+}
+
 .date-section button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
+/* REPORT SUMMARY CARDS */
+
 .report-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
+  margin-bottom: 30px;
 }
 
 .report-box {
@@ -79,6 +97,11 @@
 .report-box h2 {
   font-size: 30px;
   color: #1e293b;
+  margin: 0;
+}
+
+.report-box.total {
+  border-left-color: #64748b;
 }
 
 .report-box.present {
@@ -93,6 +116,78 @@
   border-left-color: #2563eb;
 }
 
+/* MONTHLY REPORT TABLE */
+
+.monthly-card {
+  margin-top: 25px;
+}
+
+.table-heading {
+  font-size: 18px;
+  color: #1e293b;
+  margin-bottom: 15px;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-container table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.table-container th {
+  background: #f1f5f9;
+  color: #334155;
+  padding: 14px 12px;
+  text-align: left;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.table-container td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.table-container tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* ATTENDANCE STATUS */
+
+.low-status {
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.good-status {
+  color: #15803d;
+  background: #dcfce7;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.attendance-note {
+  margin-top: 18px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
 @media (max-width: 900px) {
   .report-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -104,7 +199,15 @@
     padding: 12px;
   }
 
+  .report-card {
+    padding: 16px;
+  }
+
   .report-grid {
     grid-template-columns: 1fr;
+  }
+
+  .page-header h1 {
+    font-size: 23px;
   }
 }

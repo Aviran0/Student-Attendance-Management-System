@@ -1,14 +1,16 @@
-
 <div class="reports-page">
 
   <div class="page-header">
     <div>
       <h1>Attendance Reports</h1>
-      <p>View student attendance summary</p>
+      <p>View daily and monthly student attendance summary</p>
     </div>
   </div>
 
+  <!-- DAILY REPORT -->
   <div class="report-card">
+
+    <h2>Daily Attendance Report</h2>
 
     <div class="date-section">
       <label>Select Date:</label>
@@ -47,8 +49,119 @@
 
       </div>
     } @else if (!loading) {
-      <p>No report data available.</p>
+      <p>No daily report data available.</p>
     }
 
   </div>
+
+
+  <!-- MONTHLY REPORT -->
+  <div class="report-card monthly-card">
+
+    <h2>Monthly Attendance Report</h2>
+    <p>View each student's monthly attendance performance.</p>
+
+    <div class="date-section">
+      <label>Select Month:</label>
+
+      <input
+        type="month"
+        [(ngModel)]="selectedMonth">
+
+      <button
+        (click)="loadMonthlyReport()"
+        [disabled]="monthlyLoading">
+        {{ monthlyLoading ? 'Loading...' : 'Generate Monthly Report' }}
+      </button>
+    </div>
+
+    @if (monthlyReport) {
+
+      <!-- MONTHLY SUMMARY -->
+      <div class="report-grid">
+
+        <div class="report-box total">
+          <h3>Total Students</h3>
+          <h2>{{ monthlyReport.totalStudents }}</h2>
+        </div>
+
+        <div class="report-box present">
+          <h3>Total Present</h3>
+          <h2>{{ monthlyReport.totalPresent }}</h2>
+        </div>
+
+        <div class="report-box absent">
+          <h3>Total Absent</h3>
+          <h2>{{ monthlyReport.totalAbsent }}</h2>
+        </div>
+
+        <div class="report-box percentage">
+          <h3>Overall Attendance</h3>
+          <h2>
+            {{ monthlyReport.overallAttendancePercentage | number:'1.1-2' }}%
+          </h2>
+        </div>
+
+      </div>
+
+      <!-- STUDENT MONTHLY DETAILS -->
+      <h3 class="table-heading">Student-wise Monthly Attendance</h3>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Roll Number</th>
+              <th>Student Name</th>
+              <th>Course</th>
+              <th>Present</th>
+              <th>Absent</th>
+              <th>Total Marked</th>
+              <th>Attendance %</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (student of monthlyReport.students; track student.studentId) {
+              <tr>
+                <td>{{ student.rollNumber }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.course }}</td>
+                <td>{{ student.present }}</td>
+                <td>{{ student.absent }}</td>
+                <td>{{ student.totalMarked }}</td>
+                <td>
+                  {{ student.attendancePercentage | number:'1.1-2' }}%
+                </td>
+                <td>
+                  @if (student.totalMarked === 0) {
+                    <span>Not Marked</span>
+                  } @else if (student.attendancePercentage < 75) {
+                    <span class="low-status">Low Attendance</span>
+                  } @else {
+                    <span class="good-status">Good</span>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="8">No students found.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <p class="attendance-note">
+        Note: Attendance percentage is calculated using recorded Present
+        and Absent entries only.
+      </p>
+
+    } @else if (!monthlyLoading) {
+      <p>No monthly report data available.</p>
+    }
+
+  </div>
+
 </div>
